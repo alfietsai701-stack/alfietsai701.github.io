@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系學會動物人格測試</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        :root {
+            --navy: #030069;
+            --smart-blue: #596b97;
+            --thistle: #cac5de;
+            --apricot-cream: #ffc88a;
+            --floral-white: #fffbf2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+        }
+
+        body {
+            font-family: 'Press Start 2P', 'Microsoft JhengHei', cursive;
+            background: var(--floral-white);
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(255, 200, 138, 0.15) 4px, rgba(255, 200, 138, 0.15) 8px),
+                repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(255, 200, 138, 0.15) 4px, rgba(255, 200, 138, 0.15) 8px);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 200, 138, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(89, 107, 151, 0.15) 0%, transparent 40%);
+            pointer-events: none;
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border: 5px solid var(--apricot-cream);
+            box-shadow: 
+                0 0 0 2px #fff,
+                0 0 0 7px var(--navy),
+                8px 8px 0 7px var(--navy),
+                0 0 40px rgba(255, 200, 138, 0.4),
+                inset 0 0 60px rgba(255, 200, 138, 0.1);
+            padding: 40px;
+            position: relative;
+        }
+
+        .container::before {
+            content: '★';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5em;
+            color: var(--apricot-cream);
+            animation: twinkle 2s infinite;
+        }
+
+        .container::after {
+            content: '★';
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 1.5em;
+            color: var(--smart-blue);
+            animation: twinkle 2s infinite 1s;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        h1 {
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-shadow: 
+                3px 3px 0 var(--apricot-cream),
+                6px 6px 0 var(--thistle);
+            letter-spacing: 2px;
+            animation: titleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--smart-blue);
+            margin-bottom: 30px;
+            font-size: 0.6em;
+            letter-spacing: 1px;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, rgba(255, 200, 138, 0.15), rgba(202, 197, 222, 0.15));
+            padding: 20px;
+            border: 4px dashed var(--apricot-cream);
+            margin-bottom: 30px;
+            box-shadow: 
+                inset 0 0 30px rgba(255, 200, 138, 0.2),
+                0 4px 0 rgba(255, 200, 138, 0.3);
+            position: relative;
+        }
+
+        .intro::before {
+            content: '📋';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #fff;
+            padding: 5px 10px;
+            font-size: 1.2em;
+        }
+
+        .intro h3 {
+            font-size: 0.8em;
+            margin-bottom: 15px;
+            color: var(--navy);
+            text-shadow: 2px 2px 0 rgba(255, 200, 138, 0.3);
+        }
+
+        .intro p {
+            font-size: 0.5em;
+            line-height: 2;
+            color: #666;
+        }
+
+        .intro strong {
+            color: var(--navy);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 24px;
+            background: #fff;
+            border: 4px solid var(--apricot-cream);
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: inset 0 4px 8px rgba(255, 200, 138, 0.3);
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--apricot-cream) 0px,
+                var(--apricot-cream) 12px,
+                var(--smart-blue) 12px,
+                var(--smart-blue) 24px
+            );
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 200, 138, 0.6);
+            animation: slideProgress 0.6s linear infinite;
+        }
+
+        @keyframes slideProgress {
+            0% { background-position: 0 0; }
+            100% { background-position: 24px 0; }
+        }
+
+        .question-container {
+            display: none;
+            animation: pixelFadeIn 0.3s steps(5);
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        @keyframes pixelFadeIn {
+            from { 
+                opacity: 0; 
+                transform: scale(0.95);
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1);
+            }
+        }
+
+        .question-number {
+            color: var(--smart-blue);
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.7em;
+            text-shadow: 2px 2px 0 rgba(255, 200, 138, 0.3);
+        }
+
+        .question-text {
+            font-size: 0.65em;
+            color: var(--navy);
+            margin-bottom: 25px;
+            font-weight: bold;
+            line-height: 1.8;
+            text-shadow: 1px 1px 0 rgba(255, 200, 138, 0.2);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px;
+            border: 4px solid var(--apricot-cream);
+            cursor: pointer;
+            transition: all 0.1s;
+            background: #fff;
+            font-size: 0.5em;
+            display: flex;
+            align-items: center;
+            color: #333;
+            line-height: 1.6;
+            box-shadow: 
+                4px 4px 0 var(--thistle),
+                inset 0 0 20px rgba(255, 200, 138, 0.1);
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--smart-blue);
+            background: linear-gradient(135deg, rgba(255, 200, 138, 0.1), rgba(202, 197, 222, 0.1));
+            transform: translate(-2px, -2px);
+            box-shadow: 
+                6px 6px 0 var(--smart-blue),
+                inset 0 0 20px rgba(89, 107, 151, 0.1);
+        }
+
+        .option.selected {
+            border-color: var(--smart-blue);
+            background: var(--smart-blue);
+            color: #fff;
+            font-weight: bold;
+            box-shadow: 
+                4px 4px 0 var(--navy),
+                inset 0 0 20px rgba(255, 255, 255, 0.2),
+                0 0 30px rgba(89, 107, 151, 0.6);
+        }
+
+        .option-label {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background: var(--apricot-cream);
+            color: var(--navy);
+            text-align: center;
+            line-height: 32px;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+            border: 3px solid var(--navy);
+            box-shadow: 2px 2px 0 var(--navy);
+        }
+
+        .option.selected .option-label {
+            background: var(--floral-white);
+            color: var(--smart-blue);
+            animation: blink 0.6s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; transform: scale(1); }
+            50%, 100% { opacity: 0.8; transform: scale(0.95); }
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: 4px solid var(--navy);
+            cursor: pointer;
+            font-size: 0.6em;
+            font-weight: bold;
+            transition: all 0.1s;
+            font-family: 'Press Start 2P', cursive;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 4px 4px 0 var(--navy);
+            position: relative;
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--navy);
+        }
+
+        .btn-prev {
+            background: var(--thistle);
+            color: var(--navy);
+        }
+
+        .btn-prev:hover {
+            background: var(--apricot-cream);
+            box-shadow: 6px 6px 0 var(--navy);
+            transform: translate(-2px, -2px);
+        }
+
+        .btn-next {
+            background: var(--apricot-cream);
+            color: var(--navy);
+        }
+
+        .btn-next:hover {
+            background: var(--smart-blue);
+            color: #fff;
+            box-shadow: 6px 6px 0 var(--navy);
+            transform: translate(-2px, -2px);
+        }
+
+        .btn-next:disabled {
+            background: #ddd;
+            color: #999;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 4px 4px 0 var(--navy);
+        }
+
+        .btn-next:disabled:hover {
+            background: #ddd;
+            color: #999;
+            box-shadow: 4px 4px 0 var(--navy);
+            transform: none;
+        }
+
+        .result-container {
+            display: none;
+            text-align: center;
+        }
+
+        .result-container.active {
+            display: block;
+            animation: pixelFadeIn 0.5s steps(10);
+        }
+
+        .result-icon {
+            font-size: 5em;
+            margin: 20px 0;
+            animation: bounce 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(255, 200, 138, 0.6));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(-5deg); }
+            75% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .result-title {
+            font-size: 1.5em;
+            color: var(--navy);
+            margin-bottom: 10px;
+            text-shadow: 
+                3px 3px 0 var(--apricot-cream),
+                6px 6px 0 var(--thistle);
+        }
+
+        .result-subtitle {
+            font-size: 0.7em;
+            color: var(--smart-blue);
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 0 rgba(255, 200, 138, 0.3);
+        }
+
+        .result-description {
+            text-align: left;
+            background: linear-gradient(135deg, rgba(255, 200, 138, 0.1), rgba(202, 197, 222, 0.1));
+            padding: 25px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            border: 4px solid var(--apricot-cream);
+            box-shadow: 
+                4px 4px 0 var(--thistle),
+                inset 0 0 30px rgba(255, 200, 138, 0.15);
+        }
+
+        .result-section {
+            margin-bottom: 20px;
+        }
+
+        .result-section h3 {
+            color: var(--navy);
+            margin-bottom: 10px;
+            font-size: 0.7em;
+            text-shadow: 2px 2px 0 rgba(255, 200, 138, 0.3);
+        }
+
+        .result-section p, .result-section ul {
+            color: #444;
+            line-height: 1.8;
+            font-size: 0.5em;
+        }
+
+        .result-section ul {
+            list-style-position: inside;
+            margin-top: 10px;
+        }
+
+        .result-section li {
+            margin-bottom: 8px;
+        }
+
+        .result-section strong {
+            color: var(--smart-blue);
+        }
+
+        .department-match {
+            margin: 30px 0;
+            background: #fff;
+            padding: 25px;
+            border: 4px solid var(--smart-blue);
+            box-shadow: 
+                4px 4px 0 var(--navy),
+                inset 0 0 30px rgba(89, 107, 151, 0.1);
+        }
+
+        .department-match h3 {
+            font-size: 0.8em;
+            color: var(--navy);
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 0 rgba(255, 200, 138, 0.3);
+        }
+
+        .dept-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .dept-name {
+            min-width: 80px;
+            font-weight: bold;
+            font-size: 0.5em;
+            color: var(--navy);
+        }
+
+        .dept-bar-container {
+            flex: 1;
+            height: 28px;
+            background: var(--floral-white);
+            border: 3px solid var(--apricot-cream);
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(255, 200, 138, 0.3);
+        }
+
+        .dept-bar {
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--apricot-cream) 0px,
+                var(--apricot-cream) 8px,
+                var(--smart-blue) 8px,
+                var(--smart-blue) 16px
+            );
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            color: var(--navy);
+            font-weight: bold;
+            font-size: 0.55em;
+            transition: width 1s ease;
+            box-shadow: 0 0 15px rgba(255, 200, 138, 0.5);
+        }
+
+        .dept-bar.high {
+            background: repeating-linear-gradient(
+                90deg,
+                var(--smart-blue) 0px,
+                var(--smart-blue) 8px,
+                var(--navy) 8px,
+                var(--navy) 16px
+            );
+            color: #fff;
+        }
+
+        .score-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+            background: linear-gradient(135deg, rgba(255, 200, 138, 0.1), rgba(202, 197, 222, 0.1));
+            padding: 25px;
+            border: 4px dashed var(--thistle);
+            box-shadow: 
+                inset 0 0 30px rgba(255, 200, 138, 0.15);
+        }
+
+        .score-chart h3 {
+            font-size: 0.7em;
+            color: var(--navy);
+            text-shadow: 2px 2px 0 rgba(255, 200, 138, 0.3);
+            text-align: center;
+        }
+
+        .score-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .score-label {
+            min-width: 120px;
+            font-weight: bold;
+            font-size: 0.5em;
+            color: var(--navy);
+        }
+
+        .score-bar-container {
+            flex: 1;
+            height: 30px;
+            background: #fff;
+            border: 3px solid var(--apricot-cream);
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(255, 200, 138, 0.3);
+        }
+
+        .score-bar {
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--apricot-cream) 0px,
+                var(--apricot-cream) 8px,
+                var(--thistle) 8px,
+                var(--thistle) 16px
+            );
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: var(--navy);
+            font-weight: bold;
+            font-size: 0.6em;
+            transition: width 1s ease;
+            box-shadow: 0 0 15px rgba(255, 200, 138, 0.5);
+        }
+
+        .btn-restart {
+            margin-top: 30px;
+            background: var(--apricot-cream);
+            color: var(--navy);
+            padding: 15px 40px;
+            font-size: 0.7em;
+            border: 4px solid var(--navy);
+            box-shadow: 4px 4px 0 var(--navy);
+        }
+
+        .btn-restart:hover {
+            background: var(--smart-blue);
+            color: #fff;
+            box-shadow: 6px 6px 0 var(--navy);
+            transform: translate(-2px, -2px);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1em;
+            }
+
+            .subtitle {
+                font-size: 0.5em;
+            }
+
+            .question-text {
+                font-size: 0.55em;
+            }
+
+            .option {
+                padding: 12px;
+                font-size: 0.45em;
+            }
+
+            .score-label, .dept-name {
+                min-width: 70px;
+                font-size: 0.4em;
+            }
+
+            .btn {
+                font-size: 0.5em;
+                padding: 10px 20px;
+            }
+
+            .result-title {
+                font-size: 1.2em;
+            }
+
+            .result-subtitle {
+                font-size: 0.6em;
+            }
+
+            .intro p {
+                font-size: 0.45em;
+            }
+        }
+
+        .start-screen {
+            text-align: center;
+        }
+
+        .start-screen.hidden {
+            display: none;
+        }
+
+        .start-btn {
+            background: var(--apricot-cream);
+            color: var(--navy);
+            padding: 15px 50px;
+            font-size: 0.7em;
+            margin-top: 30px;
+            border: 4px solid var(--navy);
+            box-shadow: 4px 4px 0 var(--navy);
+        }
+
+        .start-btn:hover {
+            background: var(--smart-blue);
+            color: #fff;
+            box-shadow: 6px 6px 0 var(--navy);
+            transform: translate(-2px, -2px);
+        }
+
+        .animal-icons {
+            display: flex;
+            justify-content: space-around;
+            font-size: 2.5em;
+            margin: 30px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animal-icons span {
+            display: inline-block;
+            animation: wiggle 2s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(255, 200, 138, 0.4));
+        }
+
+        .animal-icons span:nth-child(2) { animation-delay: 0.2s; }
+        .animal-icons span:nth-child(3) { animation-delay: 0.4s; }
+        .animal-icons span:nth-child(4) { animation-delay: 0.6s; }
+        .animal-icons span:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 開始畫面 -->
+        <div class="start-screen" id="startScreen">
+            <h1>🎯 系學會動物人格測試</h1>
+            <p class="subtitle">探索你在團隊中的獨特角色</p>
+            
+            <div class="intro">
+                <h3>📋 測驗說明</h3>
+                <p>
+                    這個測驗將幫助你了解自己在系學會中最適合的角色定位。<br>
+                    共有 <strong>20 道題目</strong>，每題請選擇最符合你的選項。<br>
+                    測驗時間約 <strong>5-10 分鐘</strong>，請放鬆心情作答！
+                </p>
+            </div>
+
+            <div class="animal-icons">
+                <span>🐯</span>
+                <span>🦚</span>
+                <span>🐨</span>
+                <span>🦉</span>
+                <span>🦎</span>
+            </div>
+
+            <button class="btn start-btn" onclick="startTest()">開始測驗</button>
+        </div>
+
+        <!-- 測驗畫面 -->
+        <div id="testScreen" style="display: none;">
+            <h1>🎯 系學會動物人格測試</h1>
+            <p class="subtitle">第 <span id="currentQ">1</span> / 20 題</p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div id="questionsContainer"></div>
+
+            <div class="navigation">
+                <button class="btn btn-prev" id="prevBtn" onclick="prevQuestion()">上一題</button>
+                <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()" disabled>下一題</button>
+            </div>
+        </div>
+
+        <!-- 結果畫面 -->
+        <div class="result-container" id="resultContainer"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "系學會要舉辦迎新活動，你會：",
+                options: [
+                    "立刻召集幹部開會，訂定目標和時程",
+                    "想各種有趣的活動企劃，讓學弟妹留下深刻印象",
+                    "先了解大家的想法，確保每個人都能參與",
+                    "列出詳細的工作清單和預算表",
+                    "觀察去年的模式，再加入一些新元素做改良"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 8, "公關組": 6, "美宣組": 4, "器材組": 5, "總務組": 7 },
+                    B: { "行政組": 5, "活動組": 10, "公關組": 9, "美宣組": 10, "器材組": 3, "總務組": 4 },
+                    C: { "行政組": 7, "活動組": 7, "公關組": 8, "美宣組": 8, "器材組": 6, "總務組": 7 },
+                    D: { "行政組": 9, "活動組": 6, "公關組": 5, "美宣組": 7, "器材組": 8, "總務組": 9 },
+                    E: { "行政組": 8, "活動組": 8, "公關組": 7, "美宣組": 7, "器材組": 7, "總務組": 8 }
+                }
+            },
+            {
+                q: "活動當天突然下雨，戶外場地無法使用，你會：",
+                options: [
+                    "快速決定改到室內，指派任務分頭進行",
+                    "安撫大家情緒，把雨天變成有趣的話題",
+                    "詢問大家意見，一起討論備案",
+                    "拿出早就準備好的備案流程圖",
+                    "看現場哪些資源可用，快速調整成半室內半戶外形式"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 9, "公關組": 7, "美宣組": 5, "器材組": 8, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 9, "公關組": 10, "美宣組": 8, "器材組": 4, "總務組": 5 },
+                    C: { "行政組": 7, "活動組": 7, "公關組": 8, "美宣組": 7, "器材組": 6, "總務組": 7 },
+                    D: { "行政組": 9, "活動組": 7, "公關組": 6, "美宣組": 7, "器材組": 9, "總務組": 9 },
+                    E: { "行政組": 9, "活動組": 10, "公關組": 8, "美宣組": 7, "器材組": 9, "總務組": 8 }
+                }
+            },
+            {
+                q: "幹部會議中，兩位組長對活動方向有強烈爭執，你會：",
+                options: [
+                    "直接裁決，選擇效益最大的方案",
+                    "用幽默化解尷尬，提議結合兩個想法",
+                    "分別傾聽兩方想法，讓大家都感受到被理解",
+                    "拿出數據和過往案例分析兩方案的優劣",
+                    "先採納A方案的架構，再融入B方案的亮點元素"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 8, "公關組": 6, "美宣組": 5, "器材組": 6, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 9, "公關組": 10, "美宣組": 9, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 7, "公關組": 8, "美宣組": 8, "器材組": 7, "總務組": 9 },
+                    D: { "行政組": 9, "活動組": 6, "公關組": 5, "美宣組": 7, "器材組": 8, "總務組": 10 },
+                    E: { "行政組": 9, "活動組": 9, "公關組": 8, "美宣組": 8, "器材組": 7, "總務組": 9 }
+                }
+            },
+            {
+                q: "你加入一個新的工作小組，你會：",
+                options: [
+                    "主動提出目標和分工建議",
+                    "先跟大家聊天建立關係",
+                    "觀察團隊氛圍，找自己能幫忙的地方",
+                    "研究過去資料，了解工作流程",
+                    "先看缺什麼角色，自己就補上那個位置"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 9, "公關組": 7, "美宣組": 6, "器材組": 7, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 9, "公關組": 10, "美宣組": 8, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 7, "公關組": 8, "美宣組": 9, "器材組": 8, "總務組": 9 },
+                    D: { "行政組": 9, "活動組": 6, "公關組": 6, "美宣組": 7, "器材組": 10, "總務組": 9 },
+                    E: { "行政組": 9, "活動組": 9, "公關組": 8, "美宣組": 8, "器材組": 9, "總務組": 9 }
+                }
+            },
+            {
+                q: "系學會招募新幹部，你認為最重要的是：",
+                options: [
+                    "有執行力和企圖心",
+                    "熱情有活力，能帶動氣氛",
+                    "好相處，願意配合團隊",
+                    "做事細心負責任",
+                    "能看情況調整，什麼任務都願意嘗試"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 9, "公關組": 7, "美宣組": 6, "器材組": 7, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 10, "公關組": 10, "美宣組": 9, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 7, "公關組": 8, "美宣組": 9, "器材組": 8, "總務組": 9 },
+                    D: { "行政組": 9, "活動組": 7, "公關組": 6, "美宣組": 8, "器材組": 10, "總務組": 10 },
+                    E: { "行政組": 9, "活動組": 9, "公關組": 8, "美宣組": 8, "器材組": 9, "總務組": 9 }
+                }
+            },
+            {
+                q: "活動結束後的檢討會，你通常：",
+                options: [
+                    "聚焦在目標達成率和下次如何做得更好",
+                    "分享活動中的有趣片段和參與者的正面回饋",
+                    "感謝每個人的付出，確保大家心情都不錯",
+                    "準備詳細的數據報告和改進建議",
+                    "綜合各組回饋，歸納出幾個關鍵改善方向"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 9, "公關組": 7, "美宣組": 6, "器材組": 7, "總務組": 9 },
+                    B: { "行政組": 6, "活動組": 10, "公關組": 10, "美宣組": 9, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 8, "公關組": 8, "美宣組": 9, "器材組": 7, "總務組": 9 },
+                    D: { "行政組": 10, "活動組": 7, "公關組": 6, "美宣組": 8, "器材組": 9, "總務組": 10 },
+                    E: { "行政組": 10, "活動組": 9, "公關組": 8, "美宣組": 8, "器材組": 8, "總務組": 9 }
+                }
+            },
+            {
+                q: "面對一個全新類型的活動企劃，你會：",
+                options: [
+                    "設定明確目標，然後全力衝刺",
+                    "興奮地想各種創新點子",
+                    "先跟有經驗的人請教，降低風險",
+                    "研究類似案例，做完整的可行性分析",
+                    "把新舊元素混搭，創造適合我們系的版本"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 9, "公關組": 7, "美宣組": 6, "器材組": 7, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 10, "公關組": 9, "美宣組": 10, "器材組": 5, "總務組": 5 },
+                    C: { "行政組": 7, "活動組": 7, "公關組": 8, "美宣組": 8, "器材組": 7, "總務組": 8 },
+                    D: { "行政組": 9, "活動組": 7, "公關組": 6, "美宣組": 7, "器材組": 9, "總務組": 9 },
+                    E: { "行政組": 9, "活動組": 10, "公關組": 8, "美宣組": 9, "器材組": 8, "總務組": 8 }
+                }
+            },
+            {
+                q: "當工作進度落後時，你傾向：",
+                options: [
+                    "加快決策速度，要求團隊加緊趕工",
+                    "鼓舞士氣，讓大家保持動力",
+                    "了解每個人的困難，重新分配工作量",
+                    "檢視流程哪裡出問題，調整工作方法",
+                    "評估哪些部分可以簡化，哪些必須保留"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 9, "公關組": 7, "美宣組": 6, "器材組": 7, "總務組": 8 },
+                    B: { "行政組": 7, "活動組": 10, "公關組": 10, "美宣組": 8, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 8, "公關組": 8, "美宣組": 9, "器材組": 7, "總務組": 9 },
+                    D: { "行政組": 10, "活動組": 7, "公關組": 6, "美宣組": 7, "器材組": 10, "總務組": 10 },
+                    E: { "行政組": 10, "活動組": 9, "公關組": 8, "美宣組": 8, "器材組": 9, "總務組": 9 }
+                }
+            },
+            {
+                q: "在社群媒體上宣傳活動時，你會：",
+                options: [
+                    "直接說重點：時間、地點、為什麼要來",
+                    "設計吸睛的圖文，用有趣的方式吸引關注",
+                    "強調活動的溫馨氛圍和認識新朋友的機會",
+                    "提供完整資訊，包括報名流程、注意事項等",
+                    "看不同平台特性調整內容（IG限動vs正式貼文）"
+                ],
+                departments: {
+                    A: { "行政組": 8, "活動組": 7, "公關組": 8, "美宣組": 6, "器材組": 5, "總務組": 7 },
+                    B: { "行政組": 6, "活動組": 9, "公關組": 10, "美宣組": 10, "器材組": 4, "總務組": 5 },
+                    C: { "行政組": 7, "活動組": 8, "公關組": 9, "美宣組": 8, "器材組": 5, "總務組": 7 },
+                    D: { "行政組": 9, "活動組": 7, "公關組": 7, "美宣組": 8, "器材組": 7, "總務組": 8 },
+                    E: { "行政組": 8, "活動組": 9, "公關組": 10, "美宣組": 9, "器材組": 6, "總務組": 7 }
+                }
+            },
+            {
+                q: "系學會經費有限，必須刪減預算，你會：",
+                options: [
+                    "果斷砍掉次要項目，保留核心活動",
+                    "想辦法用低成本創造高價值的體驗",
+                    "跟大家討論哪些是大家最在意的部分",
+                    "計算每個項目的成本效益，依數據決定",
+                    "保留各類型活動的代表，維持整體平衡"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 8, "公關組": 7, "美宣組": 6, "器材組": 7, "總務組": 9 },
+                    B: { "行政組": 6, "活動組": 9, "公關組": 8, "美宣組": 9, "器材組": 6, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 7, "公關組": 8, "美宣組": 8, "器材組": 7, "總務組": 8 },
+                    D: { "行政組": 10, "活動組": 7, "公關組": 6, "美宣組": 7, "器材組": 8, "總務組": 10 },
+                    E: { "行政組": 9, "活動組": 9, "公關組": 8, "美宣組": 8, "器材組": 8, "總務組": 10 }
+                }
+            },
+            {
+                q: "有學弟妹私訊詢問如何加入系學會，你會：",
+                options: [
+                    "簡短說明徵選標準和時程，鼓勵他報名",
+                    "熱情地分享系學會的有趣經驗，邀請他加入",
+                    "詢問他的興趣和擔憂，給予溫暖的鼓勵",
+                    "提供詳細的組織架構和各組工作內容說明",
+                    "先了解他的特質，推薦適合他的組別"
+                ],
+                departments: {
+                    A: { "行政組": 9, "活動組": 7, "公關組": 8, "美宣組": 6, "器材組": 6, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 9, "公關組": 10, "美宣組": 9, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 8, "公關組": 9, "美宣組": 9, "器材組": 7, "總務組": 8 },
+                    D: { "行政組": 10, "活動組": 7, "公關組": 7, "美宣組": 7, "器材組": 8, "總務組": 9 },
+                    E: { "行政組": 9, "活動組": 9, "公關組": 9, "美宣組": 8, "器材組": 8, "總務組": 9 }
+                }
+            },
+            {
+                q: "擔任活動關主時，你的風格是：",
+                options: [
+                    "掌控節奏，確保活動流暢進行",
+                    "炒熱氣氛，讓參加者玩得開心",
+                    "關注每個人的狀態，讓大家都能融入",
+                    "清楚說明規則，公平執行遊戲",
+                    "依現場反應調整難度和互動方式"
+                ],
+                departments: {
+                    A: { "行政組": 9, "活動組": 10, "公關組": 7, "美宣組": 6, "器材組": 8, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 10, "公關組": 10, "美宣組": 9, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 7, "活動組": 8, "公關組": 9, "美宣組": 9, "器材組": 7, "總務組": 8 },
+                    D: { "行政組": 9, "活動組": 7, "公關組": 6, "美宣組": 7, "器材組": 10, "總務組": 9 },
+                    E: { "行政組": 9, "活動組": 10, "公關組": 9, "美宣組": 8, "器材組": 9, "總務組": 9 }
+                }
+            },
+            {
+                q: "系學會幹部訓練營中，你最想負責的部分是：",
+                options: [
+                    "設定今年度的目標和策略方向",
+                    "帶領破冰遊戲和團隊建立活動",
+                    "促進幹部間的認識和情感交流",
+                    "教導行政流程和文件管理技巧",
+                    "觀察團隊需求，隨時補位支援"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 8, "公關組": 7, "美宣組": 6, "器材組": 7, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 10, "公關組": 10, "美宣組": 8, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 8, "公關組": 9, "美宣組": 9, "器材組": 7, "總務組": 8 },
+                    D: { "行政組": 10, "活動組": 6, "公關組": 6, "美宣組": 7, "器材組": 9, "總務組": 10 },
+                    E: { "行政組": 9, "活動組": 9, "公關組": 8, "美宣組": 8, "器材組": 9, "總務組": 9 }
+                }
+            },
+            {
+                q: "當有人批評系學會辦的活動時，你會：",
+                options: [
+                    "評估批評是否合理，快速提出改善方案",
+                    "先安撫批評者情緒，說明我們的用心",
+                    "真誠道歉並感謝回饋，承諾會更好",
+                    "請對方具體說明問題點，以便精準改進",
+                    "了解批評背後的期待，找出可行的調整方向"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 8, "公關組": 7, "美宣組": 6, "器材組": 7, "總務組": 8 },
+                    B: { "行政組": 7, "活動組": 8, "公關組": 10, "美宣組": 8, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 8, "公關組": 9, "美宣組": 9, "器材組": 7, "總務組": 9 },
+                    D: { "行政組": 10, "活動組": 7, "公關組": 7, "美宣組": 7, "器材組": 9, "總務組": 10 },
+                    E: { "行政組": 10, "活動組": 9, "公關組": 9, "美宣組": 8, "器材組": 8, "總務組": 9 }
+                }
+            },
+            {
+                q: "選擇系學會職位時，你最看重：",
+                options: [
+                    "能發揮影響力、推動改變",
+                    "能認識很多人、表現自己",
+                    "能幫助別人、創造和諧氛圍",
+                    "能學到專業技能、做事有條理",
+                    "能接觸不同面向、累積多元經驗"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 9, "公關組": 8, "美宣組": 6, "器材組": 7, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 10, "公關組": 10, "美宣組": 10, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 8, "公關組": 9, "美宣組": 9, "器材組": 8, "總務組": 9 },
+                    D: { "行政組": 10, "活動組": 7, "公關組": 6, "美宣組": 8, "器材組": 10, "總務組": 10 },
+                    E: { "行政組": 9, "活動組": 9, "公關組": 9, "美宣組": 9, "器材組": 9, "總務組": 9 }
+                }
+            },
+            {
+                q: "跨系聯合活動中代表系學會，你會：",
+                options: [
+                    "積極爭取對我們系有利的資源和權益",
+                    "展現我們系的特色和活力",
+                    "建立良好關係，促進校際友誼",
+                    "確實記錄會議內容，完整回報",
+                    "觀察其他系的做法，帶回可借鏡的想法"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 8, "公關組": 8, "美宣組": 6, "器材組": 6, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 9, "公關組": 10, "美宣組": 10, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 7, "活動組": 8, "公關組": 10, "美宣組": 8, "器材組": 6, "總務組": 7 },
+                    D: { "行政組": 10, "活動組": 7, "公關組": 7, "美宣組": 7, "器材組": 8, "總務組": 9 },
+                    E: { "行政組": 9, "活動組": 9, "公關組": 9, "美宣組": 8, "器材組": 8, "總務組": 9 }
+                }
+            },
+            {
+                q: "面對突然請辭的幹部，你會：",
+                options: [
+                    "快速找人遞補，確保工作不中斷",
+                    "辦歡送會，讓他留下美好回憶",
+                    "關心他的狀況，保持良好關係",
+                    "做好工作交接，確保資料完整",
+                    "評估是否重新分配職責，或招募新人"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 8, "公關組": 7, "美宣組": 6, "器材組": 7, "總務組": 9 },
+                    B: { "行政組": 6, "活動組": 9, "公關組": 9, "美宣組": 9, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 8, "公關組": 9, "美宣組": 9, "器材組": 7, "總務組": 8 },
+                    D: { "行政組": 10, "活動組": 7, "公關組": 6, "美宣組": 7, "器材組": 10, "總務組": 10 },
+                    E: { "行政組": 10, "活動組": 9, "公關組": 8, "美宣組": 8, "器材組": 9, "總務組": 10 }
+                }
+            },
+            {
+                q: "設計系服或週邊商品時，你認為：",
+                options: [
+                    "要突顯系學會的定位和目標",
+                    "要夠潮夠特別，讓大家想穿出去",
+                    "要讓每個人都喜歡，多數決",
+                    "要考慮實用性、品質和預算",
+                    "要融合傳統與創新，平衡各方期待"
+                ],
+                departments: {
+                    A: { "行政組": 9, "活動組": 7, "公關組": 8, "美宣組": 7, "器材組": 6, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 8, "公關組": 9, "美宣組": 10, "器材組": 5, "總務組": 5 },
+                    C: { "行政組": 8, "活動組": 8, "公關組": 8, "美宣組": 9, "器材組": 7, "總務組": 8 },
+                    D: { "行政組": 9, "活動組": 7, "公關組": 6, "美宣組": 8, "器材組": 9, "總務組": 10 },
+                    E: { "行政組": 9, "活動組": 9, "公關組": 8, "美宣組": 9, "器材組": 8, "總務組": 9 }
+                }
+            },
+            {
+                q: "期末幹部聚餐，你通常扮演的角色是：",
+                options: [
+                    "掌控時間和流程，確保活動順利",
+                    "帶動話題和遊戲，讓氣氛high起來",
+                    "照顧比較安靜的成員，讓大家都融入",
+                    "記錄美好時刻，整理照片和回憶",
+                    "哪裡需要我就去哪，隨機應變"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 9, "公關組": 7, "美宣組": 6, "器材組": 7, "總務組": 8 },
+                    B: { "行政組": 6, "活動組": 10, "公關組": 10, "美宣組": 8, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 8, "公關組": 9, "美宣組": 9, "器材組": 7, "總務組": 9 },
+                    D: { "行政組": 8, "活動組": 7, "公關組": 7, "美宣組": 10, "器材組": 9, "總務組": 8 },
+                    E: { "行政組": 9, "活動組": 10, "公關組": 9, "美宣組": 9, "器材組": 9, "總務組": 9 }
+                }
+            },
+            {
+                q: "一年任期結束，回顧系學會生活，你最有成就感的是：",
+                options: [
+                    "達成了設定的目標，看到具體成果",
+                    "認識很多朋友，留下精彩回憶",
+                    "幫助學弟妹成長，團隊感情很好",
+                    "建立了完善的制度和資料庫",
+                    "成功處理各種突發狀況，累積豐富經驗"
+                ],
+                departments: {
+                    A: { "行政組": 10, "活動組": 9, "公關組": 7, "美宣組": 6, "器材組": 7, "總務組": 9 },
+                    B: { "行政組": 6, "活動組": 10, "公關組": 10, "美宣組": 9, "器材組": 5, "總務組": 6 },
+                    C: { "行政組": 8, "活動組": 8, "公關組": 9, "美宣組": 9, "器材組": 7, "總務組": 9 },
+                    D: { "行政組": 10, "活動組": 7, "公關組": 6, "美宣組": 8, "器材組": 10, "總務組": 10 },
+                    E: { "行政組": 10, "活動組": 10, "公關組": 9, "美宣組": 9, "器材組": 9, "總務組": 10 }
+                }
+            }
+        ];
+
+        const animalTypes = {
+            A: {
+                name: "老虎型",
+                icon: "🐯",
+                subtitle: "支配型領導者",
+                description: "你是天生的領導者，果斷、目標導向、競爭力強。你喜歡掌控全局，能快速做出決策並推動事情進展。",
+                traits: [
+                    "執行力超強，說到做到",
+                    "目標清晰，能帶領團隊衝刺",
+                    "危機處理能力佳，臨危不亂",
+                    "勇於承擔責任和壓力"
+                ],
+                roles: "會長、總召、活動統籌、專案負責人",
+                growth: "學習傾聽團隊意見，適度授權讓成員發揮。記得團隊和諧也很重要，不是只有效率。",
+                teamwork: "最佳搭檔：貓頭鷹型（你衝刺，他把關細節） / 需要磨合：無尾熊型（節奏差異大）"
+            },
+            B: {
+                name: "孔雀型",
+                icon: "🦚",
+                subtitle: "表達型社交家",
+                description: "你熱情開朗、善於表達、喜歡與人互動。你的創意和感染力能為團隊帶來活力，是最佳的氣氛製造者。",
+                traits: [
+                    "人際關係極佳，社交能力強",
+                    "創意豐富，點子多",
+                    "能炒熱氣氛，帶動團隊士氣",
+                    "表達清晰，適合對外溝通"
+                ],
+                roles: "公關長、主持人、社群媒體負責人、對外聯絡",
+                growth: "加強細節規劃和執行追蹤，找個貓頭鷹型夥伴協助。記得承諾要做到，別只有熱情沒有成果。",
+                teamwork: "最佳搭檔：老虎型（你發想，他執行） / 需要磨合：貓頭鷹型（創意vs細節的拉扯）"
+            },
+            C: {
+                name: "無尾熊型",
+                icon: "🐨",
+                subtitle: "支持型協調者",
+                description: "你溫和友善、重視和諧、耐心傾聽。你是團隊的潤滑劑，能讓每個人都感受到被重視和支持。",
+                traits: [
+                    "團隊凝聚力的關鍵人物",
+                    "善於調解衝突，化解緊張",
+                    "細心照顧成員的情緒和需求",
+                    "穩定可靠，值得信賴"
+                ],
+                roles: "生輔長、美宣組、行政支援、團隊協調",
+                growth: "勇於表達自己的想法和需求，不要總是配合別人。學會適時說不，保護自己的界限。",
+                teamwork: "最佳搭檔：老虎型（你穩定，他衝刺） / 需要磨合：孔雀型（你低調，他高調）"
+            },
+            D: {
+                name: "貓頭鷹型",
+                icon: "🦉",
+                subtitle: "精確型規劃師",
+                description: "你謹慎細心、邏輯清晰、重視品質。你是團隊的品質把關者，確保每個細節都完美到位。",
+                traits: [
+                    "規劃完善，考慮周全",
+                    "預算控管精準，不浪費資源",
+                    "流程清楚，文件完整",
+                    "數據分析能力強"
+                ],
+                roles: "財務長、文書組、器材管理、場地規劃",
+                growth: "學習彈性應變，不要過度追求完美而錯失時機。信任團隊成員，不需要事事親力親為。",
+                teamwork: "最佳搭檔：老虎型（你把關，他決策） / 需要磨合：孔雀型（你嚴謹，他隨性）"
+            },
+            E: {
+                name: "變色龍型",
+                icon: "🦎",
+                subtitle: "整合型多面手",
+                description: "你靈活適應、平衡各方、整合能力強。你能在不同角色間切換，是團隊最佳的潤滑劑和協調者。",
+                traits: [
+                    "應變能力極強，隨機應變",
+                    "能串聯不同組別，促進合作",
+                    "全面性思考，看見大局",
+                    "善於整合資源和意見"
+                ],
+                roles: "副會長、機動組、跨組協調、專案管理",
+                growth: "找到自己的核心專長，不要什麼都做卻沒有深度。偶爾堅持自己的想法，不要總是配合。",
+                teamwork: "最佳搭檔：所有類型都能配合 / 需要注意：避免失去自我定位"
+            }
+        };
+
+        let currentQuestion = 0;
+        let answers = [];
+
+        function startTest() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('testScreen').style.display = 'block';
+            renderQuestions();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-container';
+                if (index === 0) qDiv.classList.add('active');
+
+                qDiv.innerHTML = `
+                    <div class="question-number">第 ${index + 1} 題</div>
+                    <div class="question-text">${q.q}</div>
+                    <div class="options">
+                        ${q.options.map((opt, i) => `
+                            <div class="option" onclick="selectOption(${index}, '${String.fromCharCode(65 + i)}')">
+                                <span class="option-label">${String.fromCharCode(65 + i)}</span>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                container.appendChild(qDiv);
+            });
+        }
+
+        function selectOption(questionIndex, answer) {
+            answers[questionIndex] = answer;
+
+            const container = document.querySelectorAll('.question-container')[questionIndex];
+            container.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                document.querySelectorAll('.question-container')[currentQuestion].classList.remove('active');
+                currentQuestion++;
+                document.querySelectorAll('.question-container')[currentQuestion].classList.add('active');
+
+                updateProgress();
+                updateNavigation();
+
+                if (answers[currentQuestion]) {
+                    document.getElementById('nextBtn').disabled = false;
+                } else {
+                    document.getElementById('nextBtn').disabled = true;
+                }
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                document.querySelectorAll('.question-container')[currentQuestion].classList.remove('active');
+                currentQuestion--;
+                document.querySelectorAll('.question-container')[currentQuestion].classList.add('active');
+
+                updateProgress();
+                updateNavigation();
+
+                if (answers[currentQuestion]) {
+                    document.getElementById('nextBtn').disabled = false;
+                }
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+            nextBtn.textContent = currentQuestion === questions.length - 1 ? '查看結果' : '下一題';
+        }
+
+        function showResults() {
+            const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+            
+            // 計算組別適配度
+            const departmentScores = {
+                "行政組": 0,
+                "活動組": 0,
+                "公關組": 0,
+                "美宣組": 0,
+                "器材組": 0,
+                "總務組": 0
+            };
+            
+            // 根據每個答案累加分數
+            answers.forEach((answer, index) => {
+                if (answer) {
+                    scores[answer]++;
+                    
+                    // 累加該答案對各組別的分數
+                    const questionDeptScores = questions[index].departments[answer];
+                    Object.keys(departmentScores).forEach(dept => {
+                        departmentScores[dept] += questionDeptScores[dept];
+                    });
+                }
+            });
+
+            // 計算組別適配度百分比（最高分200，轉換為百分比）
+            const maxDeptScore = Math.max(...Object.values(departmentScores));
+            Object.keys(departmentScores).forEach(dept => {
+                departmentScores[dept] = Math.round((departmentScores[dept] / 200) * 100);
+            });
+
+            const maxScore = Math.max(...Object.values(scores));
+            const topType = Object.keys(scores).find(key => scores[key] === maxScore);
+
+            let secondType = null;
+            let secondScore = 0;
+            Object.keys(scores).forEach(key => {
+                if (key !== topType && scores[key] > secondScore) {
+                    secondScore = scores[key];
+                    secondType = key;
+                }
+            });
+
+            const result = animalTypes[topType];
+
+            document.getElementById('testScreen').style.display = 'none';
+
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.innerHTML = `
+                <div class="result-icon">${result.icon}</div>
+                <div class="result-title">${result.name}</div>
+                <div class="result-subtitle">${result.subtitle}</div>
+
+                <div class="result-description">
+                    <div class="result-section">
+                        <h3>🎯 你的特質</h3>
+                        <p>${result.description}</p>
+                    </div>
+
+                    <div class="result-section">
+                        <h3>✨ 核心優勢</h3>
+                        <ul>
+                            ${result.traits.map(trait => `<li>${trait}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="result-section">
+                        <h3>🎓 適合職位</h3>
+                        <p>${result.roles}</p>
+                    </div>
+
+                    <div class="result-section">
+                        <h3>🌱 成長建議</h3>
+                        <p>${result.growth}</p>
+                    </div>
+
+                    <div class="result-section">
+                        <h3>🤝 團隊搭配</h3>
+                        <p>${result.teamwork}</p>
+                    </div>
+
+                    ${secondType ? `
+                        <div class="result-section">
+                            <h3>🎨 你的次要特質</h3>
+                            <p>你也展現了 <strong>${animalTypes[secondType].name}</strong> 的特質（${secondScore}分），這讓你更加多元和靈活！</p>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="department-match">
+                    <h3>🏢 系學會組別適配度分析</h3>
+                    <p style="font-size: 0.5em; color: #666; text-align: center; margin-bottom: 20px;">根據你的作答傾向，客製化分析你與各組別的契合度</p>
+                    ${Object.entries(departmentScores).sort((a, b) => b[1] - a[1]).map(([dept, score]) => `
+                        <div class="dept-item">
+                            <div class="dept-name">${dept}</div>
+                            <div class="dept-bar-container">
+                                <div class="dept-bar ${score >= 80 ? 'high' : ''}" style="width: ${score}%">
+                                    ${score}%
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="score-chart">
+                    <h3>📊 你的完整分數分布</h3>
+                    ${Object.keys(animalTypes).map(key => `
+                        <div class="score-item">
+                            <div class="score-label">${animalTypes[key].icon} ${animalTypes[key].name}</div>
+                            <div class="score-bar-container">
+                                <div class="score-bar" style="width: ${(scores[key] / 20) * 100}%">
+                                    ${scores[key]}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <button class="btn btn-restart" onclick="location.reload()">重新測驗</button>
+            `;
+
+            resultContainer.classList.add('active');
+
+            setTimeout(() => {
+                document.querySelectorAll('.score-bar, .dept-bar').forEach((bar, index) => {
+                    setTimeout(() => {
+                        bar.style.width = bar.style.width;
+                    }, index * 100);
+                });
+            }, 300);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNavigation();
+        });
+    </script>
+</body>
+</html>
